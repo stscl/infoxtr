@@ -519,16 +519,19 @@ namespace surd
 
             // Re-sort nodes after monotonic filtering.
             std::stable_sort(nodes.begin(), nodes.end(),
-            [](const Node & a, const Node & b)
-            {
-                if (a.val != b.val)
-                    return a.val < b.val;
+                [](const Node & a, const Node & b)
+                {   
+                    // if (a.val != b.val)
+                    //     return a.val < b.val;
 
-                if (a.len != b.len)
-                    return a.len < b.len;
+                    if (!infoxtr::numericutils::doubleNearlyEqual(a.val, b.val))
+                        return a.val < b.val;
 
-                return a.idx < b.idx;
-            });
+                    if (a.len != b.len)
+                        return a.len < b.len;
+
+                    return a.idx < b.idx;
+                });
 
             std::vector<size_t> red_vars(n_sources);
             for(size_t i = 0; i < n_sources; i++)
