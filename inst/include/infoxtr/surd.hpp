@@ -480,40 +480,37 @@ namespace surd
                 nodes.push_back(n);
             }
 
-            // sort once 
-            std::sort(nodes.begin(), nodes.end(),
-            [](const Node & a, const Node & b)
-            {
-                if (!infoxtr::numericutils::doubleNearlyEqual(a.val, b.val))
-                        return a.val < b.val;
-
-                    return a.idx < b.idx;
-            });
-
-            // find max subset length 
-            size_t max_len = 0;
-
-            for (auto & n : nodes)
-                if (n.len > max_len)
-                    max_len = n.len;
-
             /**************************************************
              * SURD monotonic filter
              **************************************************/
 
-            for (size_t l = 1; l < max_len; l++)
+            // Compute the maximum specific information at each order.
+            size_t max_len = 0;
+
+            for (const auto & n : nodes)
+                max_len = std::max(max_len, n.len);
+
+            std::vector<double> order_max(max_len + 1, 0.0);
+
+            for (const auto & n : nodes)
+                order_max[n.len] = std::max(order_max[n.len], n.val);
+
+            // Compute cumulative maximum thresholds.
+            std::vector<double> order_threshold(max_len + 1, 0.0);
+
+            double cumulative_max = 0.0;
+
+            for (size_t l = 1; l <= max_len; ++l)
             {
-                double Ilmax = -std::numeric_limits<double>::infinity();
+                order_threshold[l] = cumulative_max;
+                cumulative_max = std::max(cumulative_max, order_max[l]);
+            }
 
-                for (auto & n : nodes)
-                    if (n.len == l)
-                        if (n.val > Ilmax)
-                            Ilmax = n.val;
-
-                for (auto & n : nodes)
-                    if (n.len == l + 1)
-                        if (n.val < Ilmax)
-                            n.val = 0.0;
+            // Apply the monotonic filter using the original order maxima.
+            for (auto & n : nodes)
+            {
+                if (n.len > 1 && n.val < order_threshold[n.len])
+                    n.val = 0.0;
             }
 
             /**************************************************
