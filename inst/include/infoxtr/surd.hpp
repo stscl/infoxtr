@@ -589,60 +589,6 @@ namespace surd
 
                 prev = std::max(prev, n.val);
             }
-
-            for (auto & n : nodes)
-            {
-                double delta = n.val - prev;
-
-                if (delta < 0)
-                    delta = 0;
-
-                double info_add = delta * p_s;
-
-                const auto & subset = combs[n.idx];
-
-                if (subset.size() == 1)
-                {
-                    // redundant information
-                    for (size_t ri = 0; ri < n_combs; ri++)
-                    {
-                        if (combs[ri] == red_vars)
-                        {
-                            I_R[ri] += info_add;
-                            break;
-                        }
-                    }
-
-                    auto it = std::find(
-                        red_vars.begin(),
-                        red_vars.end(),
-                        subset[0]);
-
-                    // if (it != red_vars.end()) 
-                    // {
-                    //     const size_t pos = static_cast<size_t>(it - red_vars.begin());
-                        
-                    //     // NOTE (CRAN Compliance & Performance):
-                    //     // Recomputing the iterator via index ensures a non-const iterator is 
-                    //     // passed to erase(), preventing potential compilation failures with 
-                    //     // const_iterators in older C++ standards. This approach safely retains 
-                    //     // the standard library's optimized element shifting (std::move/memmove), 
-                    //     // avoiding the overhead of manual for-loop copying.
-                    //     red_vars.erase(red_vars.begin() + pos);
-                    // }
-
-                    if (it != red_vars.end())
-                        red_vars.erase(it);
-                }
-                else
-                {
-                    // synergy information
-                    I_S[n.idx] += info_add;
-                }
-
-                if (n.val > prev)
-                    prev = n.val;
-            }
         }
 
         SURDRes result;
