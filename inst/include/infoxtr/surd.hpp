@@ -154,7 +154,7 @@ namespace surd
         const size_t n_vars    = mat.size();
         const size_t n_sources = n_vars - 1;
 
-        max_order = std::min(max_order , n_sources);
+        max_order = std::min(max_order, n_sources);
 
         const double log_base = std::log(base);
 
@@ -170,15 +170,15 @@ namespace surd
         const size_t n_combs = combs.size();
         
         // Initialize containers for result
-        std::vector<double> info(n_combs , 0.0);
-        std::vector<double> I_unique(n_sources , 0.0);
+        std::vector<double> info(n_combs, 0.0);
+        std::vector<double> I_unique(n_sources, 0.0);
         std::vector<std::vector<size_t>> unique_vars(n_sources);
 
         for (size_t i = 0; i < n_sources; i++)
             unique_vars[i] = {i + 1};
         
-        std::vector<double> I_R(n_combs , 0.0);
-        std::vector<double> I_S(n_combs , 0.0);
+        std::vector<double> I_R(n_combs, 0.0);
+        std::vector<double> I_S(n_combs, 0.0);
 
         /***********************************************************
          * Joint table
@@ -387,7 +387,7 @@ namespace surd
             double p_s =
                 static_cast<double>(s_counts[si]) / total_n;
 
-            std::vector<double> I_s(n_combs , 0.0);
+            std::vector<double> I_s(n_combs, 0.0);
             
             if (threads <= 1)
             {
