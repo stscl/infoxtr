@@ -613,6 +613,41 @@ namespace surd
         and keeps the code portable across CRAN build systems.
         */
 
+        // Construct unique and redundant information.
+        for (size_t i = 0; i < n_red_combs; ++i)
+        {
+            if (I_R[i] <= 0.0)
+                continue;
+
+            const auto & c = red_combs[i];
+
+            if (c.size() == 1)
+            {
+                result.unique_vars.insert(result.unique_vars.end(), c);
+                result.unique_vals.emplace_back(I_R[i]);
+            }
+            else
+            {
+                result.redundant_vars.insert(result.redundant_vars.end(), c);
+                result.redundant_vals.emplace_back(I_R[i]);
+            }
+        }
+
+        // Construct synergistic information and mutual information.
+        for (size_t i = 0; i < n_combs; ++i)
+        {
+            const auto & c = combs[i];
+
+            if (c.size() > 1 && I_S[i] > 0.0)
+            {
+                result.synergy_vars.insert(result.synergy_vars.end(), c);
+                result.synergy_vals.emplace_back(I_S[i]);
+            }
+
+            result.mi_vars.insert(result.mi_vars.end(), c);
+            result.mi_vals.emplace_back(info[i]);
+        }
+
         for (size_t i = 0; i < n_combs; ++i)
         {
             const auto & c = combs[i];
