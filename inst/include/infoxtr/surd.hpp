@@ -569,7 +569,6 @@ namespace surd
 
                     if (it != red_vars.end())
                         red_vars.erase(it);
-                    
                 }
                 else
                 {
