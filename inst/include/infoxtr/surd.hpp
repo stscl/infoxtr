@@ -503,16 +503,16 @@ namespace surd
 
             for (size_t l = 1; l < max_len; l++)
             {
-                double Il1max = -std::numeric_limits<double>::infinity();
+                double Ilmax = -std::numeric_limits<double>::infinity();
 
                 for (auto & n : nodes)
                     if (n.len == l)
-                        if (n.val > Il1max)
-                            Il1max = n.val;
+                        if (n.val > Ilmax)
+                            Ilmax = n.val;
 
                 for (auto & n : nodes)
                     if (n.len == l + 1)
-                        if (n.val < Il1max)
+                        if (n.val < Ilmax)
                             n.val = 0.0;
             }
 
