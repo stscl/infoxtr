@@ -2,7 +2,7 @@
 title: "Synergistic-Unique-Redundant Decomposition of Causality"
 author: "Wenbo Lyu"
 date: |
-  | Last update: 2026-10-31
+  | Last update: 2026-12-31
   | Last run: `r Sys.Date()`
 output: rmarkdown::html_vignette
 vignette: >
