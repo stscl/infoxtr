@@ -169,13 +169,13 @@ namespace surd
 
         const size_t n_combs = combs.size();
 
-        // Generate all subsets for redundancy allocation.
+        // Generate all subsets for redundancy allocation
         const std::vector<std::vector<size_t>> red_combs =
             infoxtr::combn::genSubsets(ag_idx);
 
         const size_t n_red_combs = red_combs.size();
 
-        // Initialize containers for result.
+        // Initialize containers for result
         std::vector<double> info(n_combs, 0.0);
         std::vector<double> I_R(n_red_combs, 0.0);
         std::vector<double> I_S(n_combs, 0.0);
@@ -484,7 +484,7 @@ namespace surd
              * SURD monotonic filter
              **************************************************/
 
-            // Compute the maximum specific information at each order.
+            // Compute the maximum specific information at each order
             size_t max_len = 0;
 
             for (const auto & n : nodes)
@@ -495,7 +495,7 @@ namespace surd
             for (const auto & n : nodes)
                 order_max[n.len] = std::max(order_max[n.len], n.val);
 
-            // Compute cumulative maximum thresholds.
+            // Compute cumulative maximum thresholds
             std::vector<double> order_threshold(max_len + 1, 0.0);
 
             double cumulative_max = 0.0;
@@ -506,7 +506,7 @@ namespace surd
                 cumulative_max = std::max(cumulative_max, order_max[l]);
             }
 
-            // Apply the monotonic filter using the original order maxima.
+            // Apply the monotonic filter using the original order maxima
             for (auto & n : nodes)
             {
                 if (n.len > 1 && n.val < order_threshold[n.len])
@@ -517,7 +517,7 @@ namespace surd
              * SURD information layers
              **************************************************/
 
-            // Re-sort nodes after monotonic filtering.
+            // Re-sort nodes after monotonic filtering
             std::sort(nodes.begin(), nodes.end(),
                 [](const Node & a, const Node & b)
                 {   
@@ -549,7 +549,7 @@ namespace surd
 
                 if (subset.size() == 1)
                 {
-                    // Redundant information.
+                    // redundant information
                     for (size_t ri = 0; ri < n_red_combs; ++ri)
                     {
                         if (red_combs[ri] == red_vars)
@@ -559,7 +559,7 @@ namespace surd
                         }
                     }
 
-                    // Remove the current source from the remaining variables.
+                    // Remove the current source from the remaining variables
                     auto it = std::find(
                         red_vars.begin(),
                         red_vars.end(),
@@ -583,7 +583,7 @@ namespace surd
                 }
                 else
                 {
-                    // Synergistic information.
+                    // synergistic information
                     I_S[n.idx] += info_add;
                 }
 
@@ -613,7 +613,7 @@ namespace surd
         and keeps the code portable across CRAN build systems.
         */
 
-        // Construct unique and redundant information.
+        // Construct unique and redundant information
         for (size_t i = 0; i < n_red_combs; ++i)
         {
             if (I_R[i] <= 0.0)
@@ -633,7 +633,7 @@ namespace surd
             }
         }
 
-        // Construct synergistic information and mutual information.
+        // Construct synergistic information and mutual information
         for (size_t i = 0; i < n_combs; ++i)
         {
             const auto & c = combs[i];
