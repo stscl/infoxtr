@@ -168,16 +168,16 @@ namespace surd
             infoxtr::combn::genSubsets(ag_idx, max_order);
 
         const size_t n_combs = combs.size();
-        
-        // Initialize containers for result
-        std::vector<double> info(n_combs, 0.0);
-        std::vector<double> I_unique(n_sources, 0.0);
-        std::vector<std::vector<size_t>> unique_vars(n_sources);
 
-        for (size_t i = 0; i < n_sources; i++)
-            unique_vars[i] = {i + 1};
-        
-        std::vector<double> I_R(n_combs, 0.0);
+        // Generate all subsets for redundancy allocation.
+        const std::vector<std::vector<size_t>> red_combs =
+            infoxtr::combn::genSubsets(ag_idx);
+
+        const size_t n_red_combs = red_combs.size();
+
+        // Initialize containers for result.
+        std::vector<double> info(n_combs, 0.0);
+        std::vector<double> I_R(n_red_combs, 0.0);
         std::vector<double> I_S(n_combs, 0.0);
 
         /***********************************************************
