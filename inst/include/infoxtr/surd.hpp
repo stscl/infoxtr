@@ -561,14 +561,14 @@ namespace surd
                     // using swap + pop_back instead, which avoids
                     // the memmove path in STL.
 
-                    // if (it != red_vars.end())
-                    //     red_vars.erase(it);
-
                     if (it != red_vars.end())
-                    {
-                        std::swap(*it, red_vars.back());
-                        red_vars.pop_back();
-                    }
+                        red_vars.erase(it);
+
+                    // if (it != red_vars.end())
+                    // {
+                    //     std::swap(*it, red_vars.back());
+                    //     red_vars.pop_back();
+                    // }
                 }
                 else
                 {
