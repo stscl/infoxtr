@@ -518,7 +518,7 @@ namespace surd
              **************************************************/
 
             // Re-sort nodes after monotonic filtering.
-            std::stable_sort(nodes.begin(), nodes.end(),
+            std::sort(nodes.begin(), nodes.end(),
                 [](const Node & a, const Node & b)
                 {   
                     // if (a.val != b.val)
@@ -534,10 +534,61 @@ namespace surd
                 });
 
             std::vector<size_t> red_vars(n_sources);
+
             for(size_t i = 0; i < n_sources; i++)
                 red_vars[i] = i+1;
 
             double prev = 0.0;
+
+            for (const auto & n : nodes)
+            {
+                const double delta = std::max(0.0, n.val - prev);
+                const double info_add = delta * p_s;
+
+                const auto & subset = combs[n.idx];
+
+                if (subset.size() == 1)
+                {
+                    // Redundant information.
+                    for (size_t ri = 0; ri < n_red_combs; ++ri)
+                    {
+                        if (red_combs[ri] == red_vars)
+                        {
+                            I_R[ri] += info_add;
+                            break;
+                        }
+                    }
+
+                    // Remove the current source from the remaining variables.
+                    auto it = std::find(
+                        red_vars.begin(),
+                        red_vars.end(),
+                        subset[0]);
+
+                    // if (it != red_vars.end()) 
+                    // {
+                    //     const size_t pos = static_cast<size_t>(it - red_vars.begin());
+                                    
+                    //     // NOTE (CRAN Compliance & Performance):
+                    //     // Recomputing the iterator via index ensures a non-const iterator is 
+                    //     // passed to erase(), preventing potential compilation failures with 
+                    //     // const_iterators in older C++ standards. This approach safely retains 
+                    //     // the standard library's optimized element shifting (std::move/memmove), 
+                    //     // avoiding the overhead of manual for-loop copying.
+                    //     red_vars.erase(red_vars.begin() + pos);
+                    // }
+
+                    if (it != red_vars.end())
+                        red_vars.erase(it);
+                }
+                else
+                {
+                    // Synergistic information.
+                    I_S[n.idx] += info_add;
+                }
+
+                prev = std::max(prev, n.val);
+            }
 
             for (auto & n : nodes)
             {
