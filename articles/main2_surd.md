@@ -246,16 +246,17 @@ res_surd_ntd = ntd |>
   as.matrix() |> 
   infoxtr::surd_discrete(1,2:4)
 tibble::as_tibble(res_surd_ntd)
-## # A tibble: 7 × 3
+## # A tibble: 8 × 3
 ##   vars     types    values
 ##   <chr>    <chr>     <dbl>
 ## 1 V3       U        0.168 
-## 2 V1_V2_V3 R        0.258 
-## 3 V1_V2    S        0.0271
-## 4 V1_V3    S        0.0536
-## 5 V2_V3    S        0.0692
-## 6 V1_V2_V3 S        0.0999
-## 7 InfoLeak InfoLeak 0.378
+## 2 V2_V3    R        0.324 
+## 3 V1_V2_V3 R        0.258 
+## 4 V1_V2    S        0.0271
+## 5 V1_V3    S        0.0536
+## 6 V2_V3    S        0.0692
+## 7 V1_V2_V3 S        0.0999
+## 8 InfoLeak InfoLeak 0.378
 ```
 
 To simplify visualization, a plotting function is provided below, which

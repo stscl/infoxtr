@@ -8,6 +8,11 @@
   is added for SURD using pre-discretized state data
   ([\#107](https://github.com/stscl/infoxtr/issues/107)).
 
+#### bug fixes
+
+- Fix incorrect redundancy assignment in SURD
+  ([\#110](https://github.com/stscl/infoxtr/issues/110)).
+
 ## infoxtr 0.3
 
 CRAN release: 2026-09-30
