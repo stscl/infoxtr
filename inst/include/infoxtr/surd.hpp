@@ -554,21 +554,21 @@ namespace surd
                         red_vars.end(),
                         subset[0]);
 
-                    // NOTE (GCC13/CRAN):
-                    // Avoid std::vector::erase() here. GCC13 may emit
-                    // -Wstringop-overflow warnings due to internal
-                    // memmove static analysis. We remove elements
-                    // using swap + pop_back instead, which avoids
-                    // the memmove path in STL.
-
-                    // if (it != red_vars.end())
-                    //     red_vars.erase(it);
+                    // if (it != red_vars.end()) 
+                    // {
+                    //     const size_t pos = static_cast<size_t>(it - red_vars.begin());
+                        
+                    //     // NOTE (CRAN Compliance & Performance):
+                    //     // Recomputing the iterator via index ensures a non-const iterator is 
+                    //     // passed to erase(), preventing potential compilation failures with 
+                    //     // const_iterators in older C++ standards. This approach safely retains 
+                    //     // the standard library's optimized element shifting (std::move/memmove), 
+                    //     // avoiding the overhead of manual for-loop copying.
+                    //     red_vars.erase(red_vars.begin() + pos);
+                    // }
 
                     if (it != red_vars.end())
-                    {
-                        std::swap(*it, red_vars.back());
-                        red_vars.pop_back();
-                    }
+                        red_vars.erase(it);
                 }
                 else
                 {
