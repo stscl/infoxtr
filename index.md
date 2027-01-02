@@ -7,10 +7,11 @@ https://stscl.github.io/infoxtr/](reference/figures/infoxtr.png)](https://stscl.
 **Interactions***
 
 *infoxtr* is an R package for analyzing variable interactions using
-information-theoretic measures. Originally tailored for time series, its
-methods extend seamlessly to spatial cross-sectional data. Powered by a
-pure C++ engine with a lightweight R interface, the package also exposes
-its headers for direct integration into other R packages.
+information-theoretic measures. It supports both pairwise and
+higher-order interaction analysis across temporal and spatial
+observations. Powered by a pure C++ engine with a lightweight R
+interface, the package also exposes its headers for direct integration
+into other R packages.
 
 > *Refer to the package documentation <https://stscl.github.io/infoxtr/>
 > for more detailed information.*
